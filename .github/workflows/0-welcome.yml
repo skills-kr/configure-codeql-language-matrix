@@ -1,4 +1,4 @@
-name: Step 0, Welcome
+name: 단계 0, 환영
 
 # This step triggers after the learner creates a new repository from the template.
 # This workflow updates from step 0 to step 1.
@@ -18,7 +18,7 @@ permissions:
 jobs:
   # Get the current step to only run the main job when the learner is on the same step.
   get_current_step:
-    name: Check current step number
+    name: 현재 단계 번호 확인
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,7 +30,7 @@ jobs:
       current_step: ${{ steps.get_step.outputs.current_step }}
 
   on_start:
-    name: On start
+    name: 시작 시
     needs: get_current_step
 
     # We will only run this action when:
@@ -59,3 +59,14 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           from_step: 0
           to_step: 1
+
+      - name: Workshop Tracker에 시작 보고
+        continue-on-error: true
+        run: |
+          CONFIG=$(cat .github/workshop-config.json)
+          SESSION_ID=$(echo "$CONFIG" | jq -r '.sessionId')
+          TRACK=$(echo "$CONFIG" | jq -r '.track')
+          API_URL=$(echo "$CONFIG" | jq -r '.apiUrl')
+          curl -s -X POST "$API_URL" \
+            -H "Content-Type: application/json" \
+            -d "{\"sessionId\":\"$SESSION_ID\",\"type\":\"start\",\"step\":0,\"description\":\"start exercise\",\"username\":\"${{ github.actor }}\",\"repo\":\"${{ github.repository }}\",\"track\":\"$TRACK\",\"runId\":\"${{ github.run_id }}\"}" || true

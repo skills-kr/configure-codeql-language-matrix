@@ -1,27 +1,27 @@
-## Step 2: Have autobuild run only when needed
+## 단계 2: 필요할 때만 autobuild 실행하기
 
-_Nice work! :tada: You modified your workflow to use a language matrix!_
+_잘 하셨습니다! :tada: 언어 매트릭스를 사용하도록 워크플로우를 수정했습니다!_
 
-With the language matrix specified we can see the languages we want to scan. One of those languages is a compiled language, and as such, will not work correctly with how we have the workflow set up. We need to make sure the autobuild step is included _and_ only runs when it is needed.
+언어 매트릭스를 지정하면 스캔하려는 언어를 확인할 수 있습니다. 이러한 언어 중 하나는 컴파일 언어이며, 현재 워크플로우 설정으로는 올바르게 작동하지 않습니다. autobuild 단계가 포함되어 있고 필요할 때만 실행되도록 해야 합니다.
 
-Autobuild for CodeQL is a feature that automatically attempts to build any compiled languages in your repository. It works by detecting the build system in your repository and executing the appropriate commands to compile the code, enabling CodeQL to analyze the compiled language.
+CodeQL의 Autobuild는 저장소의 모든 컴파일 언어를 자동으로 빌드하려고 시도하는 기능입니다. 저장소의 빌드 시스템을 감지하고 적절한 명령을 실행하여 코드를 컴파일함으로써 CodeQL이 컴파일 언어를 분석할 수 있게 합니다.
 
-Let's try this out with our existing CodeQL workflow file.
+기존 CodeQL 워크플로우 파일에서 이것을 시도해 봅시다.
 
-### :keyboard: Activity: Configure the workflow to use autobuild for the `java-kotlin` language
+### :keyboard: 활동: `java-kotlin` 언어에 대해 autobuild를 사용하도록 워크플로우 구성하기
 
-1. Navigate to the `.github/workflows` directory in your repository.
-1. Open the `codeql.yml` file.
-1. Add the autobuild step to the file in between the `Initialize CodeQL` and `Perform CodeQL Analysis` steps:
+1. 저장소에서 `.github/workflows` 디렉토리로 이동합니다.
+1. `codeql.yml` 파일을 엽니다.
+1. `Initialize CodeQL`과 `Perform CodeQL Analysis` 단계 사이에 autobuild 단계를 추가합니다:
     ```yaml
     - name: Autobuild
       uses: github/codeql-action/autobuild@v3
     ```
-1. Ensure that your indentation is correct after adding the step.
-1. Now we need to make sure that the autobuild step only runs when it is needed. Add to the `Autobuild` step a conditional expression that checks to make sure the language is `java-kotlin`.
+1. 단계를 추가한 후 들여쓰기가 올바른지 확인합니다.
+1. 이제 autobuild 단계가 필요할 때만 실행되도록 해야 합니다. `Autobuild` 단계에 언어가 `java-kotlin`인지 확인하는 조건부 표현식을 추가합니다.
 
 <details>
-  <summary>Autobuild step after adding conditional</summary>
+  <summary>조건부 추가 후 Autobuild 단계</summary>
 
 ```yaml
     - if: ${{ contains(matrix.language, 'java-kotlin') }}
@@ -31,5 +31,5 @@ Let's try this out with our existing CodeQL workflow file.
 
 </details>
     
-1. Commit the changes directly to the `main` branch.
-1. Wait about 20 seconds then refresh this page (the one you're following instructions from). [GitHub Actions](https://docs.github.com/en/actions) will automatically update to the next step.
+1. 변경 사항을 `main` 브랜치에 직접 커밋합니다.
+1. 약 20초 기다린 후 이 페이지(지침을 따르고 있는 페이지)를 새로고침합니다. [GitHub Actions](https://docs.github.com/en/actions)가 자동으로 다음 단계로 업데이트됩니다.

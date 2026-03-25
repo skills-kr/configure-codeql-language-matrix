@@ -1,23 +1,23 @@
-## Step 1: Add a language matrix to your CodeQL workflow file
+## 단계 1: CodeQL 워크플로우 파일에 언어 매트릭스 추가하기
 
-_Welcome to "Configuring a CodeQL language matrix"! :wave:_
+_"CodeQL 언어 매트릭스 구성하기"에 오신 것을 환영합니다! :wave:_
 
-## CodeQL language matrices
+## CodeQL 언어 매트릭스
 
-CodeQL language matrices allow you to configure your CodeQL workflows with a language matrix to simplify your code scanning workflows. This allows you to have a single code scanning workflow that covers all the languages in your repository.
+CodeQL 언어 매트릭스를 사용하면 언어 매트릭스로 CodeQL 워크플로우를 구성하여 코드 스캐닝 워크플로우를 간소화할 수 있습니다. 이를 통해 저장소의 모든 언어를 포괄하는 단일 코드 스캐닝 워크플로우를 만들 수 있습니다.
 
-### Importance of using languages matrices with code scanning
+### 코드 스캐닝에서 언어 매트릭스 사용의 중요성
 
-1. **Simplicity**: Using a language matrix with CodeQL simplifies your workflow by allowing you to manage multiple languages in a single workflow file. This eliminates the need for separate workflows for each language, making your code scanning process more streamlined and manageable.
-2. **Flexibility**: A language matrix provides flexibility, as it allows you to easily add or remove languages from your workflow. This means you can quickly adapt your code scanning process to changes in your project's language usage.
-3. **Consistency**: By using a language matrix, you ensure consistent code scanning across all languages used in your project. This helps maintain the quality and security of your codebase, regardless of the language it's written in.
+1. **간결성**: CodeQL에서 언어 매트릭스를 사용하면 단일 워크플로우 파일에서 여러 언어를 관리할 수 있어 워크플로우가 간소화됩니다. 이를 통해 각 언어별로 별도의 워크플로우가 필요 없어지며, 코드 스캐닝 프로세스가 더 체계적이고 관리하기 쉬워집니다.
+2. **유연성**: 언어 매트릭스는 워크플로우에서 언어를 쉽게 추가하거나 제거할 수 있는 유연성을 제공합니다. 이는 프로젝트의 언어 사용 변경에 빠르게 적응할 수 있음을 의미합니다.
+3. **일관성**: 언어 매트릭스를 사용하면 프로젝트에서 사용하는 모든 언어에 걸쳐 일관된 코드 스캐닝을 보장합니다. 이는 코드가 작성된 언어에 관계없이 코드베이스의 품질과 보안을 유지하는 데 도움이 됩니다.
 
-Remember, a well-configured CodeQL setup is key to maintaining a secure and reliable codebase.
+잘 구성된 CodeQL 설정은 안전하고 신뢰할 수 있는 코드베이스를 유지하는 핵심입니다.
 
-### :keyboard: Activity: Configure your `codeql.yml` file to use a language matrix
+### :keyboard: 활동: `codeql.yml` 파일에 언어 매트릭스 구성하기
 
-1. In the `Code` tab, locate the `.github/workflows` folder.
-1. In the `codeql.yml` file, above the `steps` section, add the following:
+1. `Code` 탭에서 `.github/workflows` 폴더를 찾습니다.
+1. `codeql.yml` 파일에서 `steps` 섹션 위에 다음을 추가합니다:
     ```yaml
     strategy:
       fail-fast: false
@@ -29,16 +29,16 @@ Remember, a well-configured CodeQL setup is key to maintaining a secure and reli
         # Learn more about CodeQL language support at https://aka.ms/codeql-docs/language-support
 
     ```
-1. Ensure that your indentation is correct after adding the strategy section.
-1. Now that you have added the strategy, you need to update CodeQL to actually use the language matrix. Add the following to the CodeQL init action:
+1. strategy 섹션을 추가한 후 들여쓰기가 올바른지 확인합니다.
+1. strategy를 추가했으면 CodeQL이 실제로 언어 매트릭스를 사용하도록 업데이트해야 합니다. CodeQL init 액션에 다음을 추가합니다:
     ```yaml
       with:
         languages: ${{ matrix.language }}
     ```
-1. Finally, we need to add the language matrix to the CodeQL analyze action. Add the following to the CodeQL analyze action:
+1. 마지막으로, CodeQL analyze 액션에 언어 매트릭스를 추가해야 합니다. CodeQL analyze 액션에 다음을 추가합니다:
     ```yaml
       with:
         category: ${{ matrix.language }}
     ```
-1. Commit the changes directly to the `main` branch.
-1. Wait about 20 seconds then refresh this page (the one you're following instructions from). [GitHub Actions](https://docs.github.com/en/actions) will automatically update to the next step.
+1. 변경 사항을 `main` 브랜치에 직접 커밋합니다.
+1. 약 20초 기다린 후 이 페이지(지침을 따르고 있는 페이지)를 새로고침합니다. [GitHub Actions](https://docs.github.com/en/actions)가 자동으로 다음 단계로 업데이트됩니다.

@@ -1,4 +1,4 @@
-name: Step 1, Add a language matrix to your CodeQL workflow file
+name: 단계 1, CodeQL 워크플로우 파일에 언어 매트릭스 추가
 
 # This step triggers after push to codeql.yml.
 # This workflow updates from step 1 to step 2.
@@ -22,7 +22,7 @@ permissions:
 jobs:
   # Get the current step to only run the main job when the learner is on the same step.
   get_current_step:
-    name: Check current step number
+    name: 현재 단계 번호 확인
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -34,7 +34,7 @@ jobs:
       current_step: ${{ steps.get_step.outputs.current_step }}
 
   on_add_strategy:
-    name: On Add Strategy
+    name: Strategy 추가 시
     needs: get_current_step
 
     # We will only run this action when:
@@ -82,3 +82,14 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           from_step: 1
           to_step: 2
+
+      - name: Workshop Tracker에 단계 보고
+        continue-on-error: true
+        run: |
+          CONFIG=$(cat .github/workshop-config.json)
+          SESSION_ID=$(echo "$CONFIG" | jq -r '.sessionId')
+          TRACK=$(echo "$CONFIG" | jq -r '.track')
+          API_URL=$(echo "$CONFIG" | jq -r '.apiUrl')
+          curl -s -X POST "$API_URL" \
+            -H "Content-Type: application/json" \
+            -d "{\"sessionId\":\"$SESSION_ID\",\"type\":\"step\",\"step\":1,\"description\":\"language matrix\",\"username\":\"${{ github.actor }}\",\"repo\":\"${{ github.repository }}\",\"track\":\"$TRACK\",\"runId\":\"${{ github.run_id }}\"}" || true

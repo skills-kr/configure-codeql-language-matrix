@@ -1,37 +1,39 @@
 <header>
 
-# Configuring a CodeQL language matrix
+# CodeQL 언어 매트릭스 구성하기
 
-_Configure your CodeQL workflows with a language matrix to simplify your code scanning workflows_
+_언어 매트릭스를 사용하여 CodeQL 워크플로우를 구성하고 코드 스캐닝 워크플로우를 간소화하는 방법을 배워보세요_
 
 </header>
 
-## Welcome
+## 환영합니다
 
-In this course we will explore how you can configure CodeQL using configuration files. During this course, we will show you how to add a query pack to a CodeQL configuration file, as well as configure your workflow to reference that configuration file.
+이 실습에서는 구성 파일을 사용하여 CodeQL을 구성하는 방법을 살펴봅니다. 실습 중에 CodeQL 구성 파일에 쿼리 팩을 추가하는 방법과 해당 구성 파일을 참조하도록 워크플로우를 구성하는 방법을 보여드립니다.
 
-- **Who is this for**: Developers, security engineers, open source maintainers.
-- **What you'll learn**: We'll show you how to configure your workflow to use a language matrix. We will also cover the autobuild action for compiled languages. This will allow you to have a single code scanning workflow that covers all the languages in your repository.
-- **What you'll build**: A secure software development pipeline that has been tuned to your project's specific needs.
-- **Prerequisites**: Knowledge of how the context and expressions work in workflows. You can learn more about this in the [GitHub Actions documentation](https://docs.github.com/en/actions).
-- **How long**: This course is 2 steps long and takes less than 30 minutes to complete.
+- **대상**: 개발자, 보안 엔지니어, 오픈 소스 메인테이너.
+- **배울 내용**: 언어 매트릭스를 사용하여 워크플로우를 구성하는 방법을 알려드립니다. 또한 컴파일 언어를 위한 autobuild 액션도 다룹니다. 이를 통해 저장소의 모든 언어를 포괄하는 단일 코드 스캐닝 워크플로우를 만들 수 있습니다.
+- **만들 것**: 프로젝트의 특정 요구에 맞게 튜닝된 안전한 소프트웨어 개발 파이프라인.
+- **사전 요구사항**: 워크플로우에서 컨텍스트와 표현식이 어떻게 작동하는지에 대한 지식. 자세한 내용은 [GitHub Actions 문서](https://docs.github.com/en/actions)를 참조하세요.
+- **소요 시간**: 이 실습은 2단계로 구성되며 30분 이내에 완료할 수 있습니다.
 
-## How to start this course
+## 이 실습을 시작하는 방법
 
-[![start-course](https://user-images.githubusercontent.com/1221423/235727646-4a590299-ffe5-480d-8cd5-8194ea184546.svg)](https://github.com/new?template_owner=skills&template_name=configure-codeql-language-matrix&owner=%40me&name=skills-configure-codeql-language-matrix&description=GitHub+Skills:+Configure+Codeql+Language+Matrix&visibility=public)
+[![start-course](https://user-images.githubusercontent.com/1221423/235727646-4a590299-ffe5-480d-8cd5-8194ea184546.svg)](https://github.com/new?template_owner=skills-kr&template_name=configure-codeql-language-matrix&owner=%40me&name=skills-configure-codeql-language-matrix&description=GitHub+Skills:+Configure+Codeql+Language+Matrix&visibility=public)
 
-1. Right-click **Start course** and open the link in a new tab.
-2. In the new tab, most of the prompts will automatically fill in for you.
-    - For owner, choose your personal account or an organization to host the repository.
-    - We recommend creating a public repository, as private repositories will [use Actions minutes](https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions).
-    - Scroll down and click the **Create repository** button at the bottom of the form.
-3. After your new repository is created, wait about 20 seconds, then refresh the page. Follow the step-by-step instructions in the new repository's README.
+1. **Start course**를 마우스 오른쪽 클릭하고 새 탭에서 링크를 엽니다.
+2. 새 탭에서 대부분의 프롬프트가 자동으로 채워집니다.
+    - 소유자(owner)는 개인 계정 또는 저장소를 호스팅할 조직을 선택하세요.
+    - 공개 저장소로 만드는 것을 권장합니다. 비공개 저장소는 [Actions 사용 시간을 소모](https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions)합니다.
+    - 아래로 스크롤하여 양식 하단의 **Create repository** 버튼을 클릭합니다.
+3. 새 저장소가 생성된 후, 약 20초 기다린 다음 페이지를 새로고침합니다. 새 저장소의 README에 있는 단계별 지침을 따르세요.
+
+> **참고**: 이 실습은 [skills/configure-codeql-language-matrix](https://github.com/skills/configure-codeql-language-matrix)를 기반으로 한글화하고, [🏆 GitHub Skills Workshop Dashboard](https://github-skills.studydev.com)와 연계되어 있습니다.
 
 <footer>
 
 ---
 
-Get help: [Post in our discussion board](https://github.com/orgs/skills/discussions/categories/configuring-codeql) &bull; [Review the GitHub status page](https://www.githubstatus.com/)
+도움 받기: [토론 게시판에 글 올리기](https://github.com/orgs/skills/discussions/categories/configuring-codeql) &bull; [GitHub 상태 페이지 확인](https://www.githubstatus.com/)
 
 &copy; 2024 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
 
